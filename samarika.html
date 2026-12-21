@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Smarika 💙</title>
+<meta name="claude:search" content="A birthday letter web page for Smarika with a sky-blue card. Click the gift button to open it, then watch hearts and confetti fall while the message fades in line by line. Soft gradient look with handwriting-style headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #87ceeb;
+    --sky-deep: #3a9ad9;
+    --ink: #1d3b53;
+    --card: rgba(255, 255, 255, 0.82);
+    --accent: #1e7fd6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, #87ceeb 0%, #bfe6f7 50%, #ffe3ee 100%);
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+    overflow-x: hidden;
+  }
+
+  /* falling hearts / confetti layer */
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .fall {
+    position: absolute;
+    top: -40px;
+    animation: fall linear forwards;
+    user-select: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0.9; }
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 600px;
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 24px;
+    padding: 40px 34px;
+    box-shadow: 0 18px 50px rgba(30, 90, 140, 0.25);
+  }
+
+  /* opening screen */
+  #gift { text-align: center; }
+  .giftwrap { position: relative; display: inline-block; margin-bottom: 8px; }
+  #gift .box { font-size: 72px; display: block; transform-origin: 50% 90%; animation: wiggle 3s ease-in-out infinite; }
+  @keyframes wiggle {
+    0%, 55%, 100% { transform: translateY(0) rotate(0); }
+    20% { transform: translateY(-10px) rotate(0); }
+    60% { transform: rotate(-10deg); }
+    66% { transform: rotate(10deg); }
+    72% { transform: rotate(-8deg); }
+    78% { transform: rotate(8deg); }
+    84% { transform: rotate(0); }
+  }
+  .sp { position: absolute; font-style: normal; font-size: 20px; opacity: 0; animation: twinkle 2.4s ease-in-out infinite; }
+  .s1 { top: -6px; left: -18px; }
+  .s2 { top: 8px; right: -22px; animation-delay: .8s; }
+  .s3 { bottom: 6px; left: -26px; animation-delay: 1.6s; font-size: 15px; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(.4) rotate(0); }
+    50% { opacity: 1; transform: scale(1.1) rotate(25deg); }
+  }
+  #openBtn { animation: glow 2s ease-in-out infinite; }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(30, 127, 214, .45); }
+    50% { box-shadow: 0 0 0 12px rgba(30, 127, 214, 0); }
+  }
+  #gift p { font-weight: 300; margin-bottom: 22px; }
+  button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  button:hover { background: #1669b3; transform: scale(1.04); }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--accent); }
+
+  /* letter */
+  #letter { display: none; }
+  #letter.show { display: block; }
+  .greeting { font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--sky-deep); margin-bottom: 18px; }
+  .line {
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 16px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .line.in { opacity: 1; transform: none; }
+
+  .wish { text-align: center; margin-top: 28px; }
+  .wish .and {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: var(--sky-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+  .wish .and::before, .wish .and::after {
+    content: "";
+    width: 56px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--sky-deep));
+  }
+  .wish .and::after { transform: scaleX(-1); }
+  .wish h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--accent);
+    margin: 6px 0 4px;
+  }
+  .sign { font-family: 'Dancing Script', cursive; font-size: 1.8rem; text-align: right; margin-top: 22px; }
+
+
+  @media (max-width: 480px) { .card { padding: 30px 22px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .line { transition: none; }
+    #gift .box, .sp, #openBtn { animation: none; }
+    .sp { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="fx" aria-hidden="true"></div>
+
+<main class="card">
+  <!-- Step 1: click to open -->
+  <section id="gift">
+    <div class="giftwrap" aria-hidden="true">
+      <span class="box">🎁</span>
+      <i class="sp s1">✨</i><i class="sp s2">✨</i><i class="sp s3">💙</i>
+    </div>
+    <p>Something small is waiting for you</p>
+    <button id="openBtn" type="button">Click to open 🎁</button>
+  </section>
+
+  <!-- Step 2: the letter -->
+  <section id="letter">
+    <div class="greeting">Hello Smarika, it's me Aman :)</div>
+
+    <p class="line">I know you don't know how much I love and think about you, but it's alright... maybe some feelings are better left unsaid.</p>
+    <p class="line">Sometimes I open this page just to write your name, because somehow, even coding reminds me of you.</p>
+    <p class="line">I don't know where this story goes... but for now, I'm happy that you're a part of it.</p>
+    <p class="line">And if you're reading this till here... maybe this little piece of my heart got your attention. :)</p>
+
+    <!-- Softer version of the heavy line. To use your original, replace the text below with:
+         i know you don't like me and also hate but my feelings for you are not going any where and i will keep loving you till my last breath. -->
+    <p class="line">I know things may not be the way I wish they were, and that's okay. I just want you to know that you matter, and I'll always wish you the very best.</p>
+
+    <div class="wish line">
+      <div class="and">And</div>
+      <h1>Happy 16th Birthday Smarika 💙</h1>
+    </div>
+
+    <p class="sign line">— Aman</p>
+
+  </section>
+</main>
+
+
+<script>
+  const fx = document.getElementById('fx');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function drop(symbol, size, duration, left) {
+    const el = document.createElement('span');
+    el.className = 'fall';
+    el.textContent = symbol;
+    el.style.left = left + 'vw';
+    el.style.fontSize = size + 'px';
+    el.style.animationDuration = duration + 's';
+    fx.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000 + 200);
+  }
+
+  function burst(count) {
+    if (reduceMotion) return;
+    const items = ['💙', '💙', '🎈', '🎉', '✨', '💖'];
+    for (let i = 0; i < count; i++) {
+      setTimeout(() => {
+        drop(
+          items[Math.floor(Math.random() * items.length)],
+          16 + Math.random() * 22,
+          4 + Math.random() * 4,
+          Math.random() * 100
+        );
+      }, i * 120);
+    }
+  }
+
+  document.getElementById('openBtn').addEventListener('click', () => {
+    document.getElementById('gift').style.display = 'none';
+    document.getElementById('letter').classList.add('show');
+    burst(50);
+
+    // fade the lines in one by one
+    document.querySelectorAll('.line').forEach((line, i) => {
+      setTimeout(() => line.classList.add('in'), 500 + i * 1400);
+    });
+
+    const total = document.querySelectorAll('.line').length;
+    setTimeout(() => burst(40), 500 + total * 1400);
+  });
+
+</script>
+</body>
+</html>
